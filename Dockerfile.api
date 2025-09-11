@@ -1,4 +1,4 @@
-FROM arm32v7/python:3.9-slim
+FROM arm32v7/python:3.9-bullseye
 
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
@@ -7,15 +7,25 @@ ENV PIP_NO_CACHE_DIR=1
 ENV PIP_DISABLE_PIP_VERSION_CHECK=1
 WORKDIR /app
 
-# Pas de toolchain (RPi2: éviter les builds natifs)
-# just enough for runtime
+# Outils et libs pour compiler numpy/pandas sur ARM
 RUN apt-get update
-RUN apt-get install -y --no-install-recommends curl ca-certificates
+RUN apt-get install -y --no-install-recommends \
+    curl \
+    ca-certificates \
+    build-essential \
+    gfortran \
+    libatlas-base-dev \
+    libopenblas-dev \
+    liblapack-dev \
+    python3-dev \
+    pkg-config
 RUN apt-get clean
 RUN rm -rf /var/lib/apt/lists/*
 
 COPY requirements.api.txt /app/requirements.api.txt
-RUN pip install --upgrade pip
+RUN pip install --upgrade pip setuptools wheel
+# Pré-installer numpy pour accélérer la build de pandas
+RUN pip install --no-cache-dir --prefer-binary numpy
 RUN pip install --no-cache-dir --prefer-binary -r requirements.api.txt
 
 COPY . /app

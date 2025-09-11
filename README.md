@@ -1,5 +1,7 @@
 # TurfRace
 
+![CI](https://github.com/loupix/turfrace/actions/workflows/ci.yml/badge.svg)
+
 Analyse et prédiction des courses hippiques (collecte multi-sources, stats, modèles ML, API FastAPI).
 
 ## Installation rapide
