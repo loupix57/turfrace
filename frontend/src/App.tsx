@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 import './theme.css'
-import { Box, Button, Card, Flex, Heading, IconButton, Inset, ScrollArea, Separator, Text } from '@radix-ui/themes'
+import { Box, Button, Card, Flex, Heading, IconButton, Inset, ScrollArea, Separator, Text, SegmentedControl } from '@radix-ui/themes'
 import { ReloadIcon } from '@radix-ui/react-icons'
 import horseSvg from './assets/horse.svg'
+import JockeyHorseIcon from './components/JockeyHorseIcon'
 import { fetchRaces, type Race } from './api'
 
 function App() {
@@ -41,6 +42,16 @@ function App() {
       </header>
       <Separator size="4" />
       <Box py="3">
+        <Flex gap="3" align="center" mb="3">
+          <Text size="2">Casaque:</Text>
+          <SegmentedControl defaultValue="solid">
+            <SegmentedControl.Item value="solid">Plein</SegmentedControl.Item>
+            <SegmentedControl.Item value="stripe">Rayé</SegmentedControl.Item>
+            <SegmentedControl.Item value="band">Bande</SegmentedControl.Item>
+            <SegmentedControl.Item value="sash">Echarpe</SegmentedControl.Item>
+          </SegmentedControl>
+          <JockeyHorseIcon width={96} height={60} jerseyColor="#0abf53" jerseySecondaryColor="#ffd400" capColor="#ffd400" />
+        </Flex>
         {loading && <Text>Chargement...</Text>}
         {error && <Text color="red">{error}</Text>}
         {!loading && !error && (
