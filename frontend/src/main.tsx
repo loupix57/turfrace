@@ -2,8 +2,15 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
+import ExamplesPage from './pages/Examples.tsx'
+import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import { Theme, ThemePanel } from '@radix-ui/themes'
 import '@radix-ui/themes/styles.css'
+
+const router = createBrowserRouter([
+  { path: '/', element: <App /> },
+  { path: '/examples', element: <ExamplesPage /> }
+])
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -14,7 +21,7 @@ createRoot(document.getElementById('root')!).render(
       scaling="95%"
       radius="large"
     >
-      <App />
+      <RouterProvider router={router} />
     </Theme>
   </StrictMode>
 )

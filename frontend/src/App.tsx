@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 import './theme.css'
-import { Box, Button, Card, Flex, Heading, IconButton, Inset, ScrollArea, Separator, Text, SegmentedControl } from '@radix-ui/themes'
+import { Box, Button, Card, Flex, Heading, IconButton, Inset, ScrollArea, Separator, Text, SegmentedControl, Link as RadixLink } from '@radix-ui/themes'
 import { ReloadIcon } from '@radix-ui/react-icons'
 import horseSvg from './assets/horse.svg'
 import JockeyHorseIcon from './components/JockeyHorseIcon'
+import { Link } from 'react-router-dom'
 import { fetchRaces, type Race } from './api'
 
 function App() {
@@ -38,6 +39,9 @@ function App() {
             <ReloadIcon />
           </IconButton>
           <Button className="pmu">Nouvelle course</Button>
+          <RadixLink asChild>
+            <Link to="/examples">Exemples</Link>
+          </RadixLink>
         </Flex>
       </header>
       <Separator size="4" />
