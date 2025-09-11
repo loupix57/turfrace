@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 import './theme.css'
-import { Box, Button, Card, Flex, Heading, IconButton, Inset, ScrollArea, Separator, Text, SegmentedControl, Link as RadixLink } from '@radix-ui/themes'
+import { Box, Button, Card, Flex, Heading, IconButton, Inset, ScrollArea, Separator, Text, SegmentedControl, Link as RadixLink, Tooltip } from '@radix-ui/themes'
 import { ReloadIcon } from '@radix-ui/react-icons'
 import horseSvg from './assets/horse.svg'
 import JockeyHorseIcon from './components/JockeyHorseIcon'
@@ -12,6 +12,10 @@ function App() {
   const [races, setRaces] = useState<Race[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [pattern, setPattern] = useState<'solid' | 'stripe' | 'band' | 'sash' | 'polka' | 'star' | 'check'>('solid')
+  const [jerseyColor, setJerseyColor] = useState('#0abf53')
+  const [jerseySecondaryColor, setJerseySecondaryColor] = useState('#ffd400')
+  const [capColor, setCapColor] = useState('#ffd400')
 
   const loadRaces = () => {
     setLoading(true)
@@ -46,9 +50,9 @@ function App() {
       </header>
       <Separator size="4" />
       <Box py="3">
-        <Flex gap="3" align="center" mb="3">
+        <Flex gap="3" align="center" mb="3" wrap="wrap">
           <Text size="2">Casaque:</Text>
-          <SegmentedControl defaultValue="solid">
+          <SegmentedControl value={pattern} onValueChange={(v) => setPattern(v as typeof pattern)}>
             <SegmentedControl.Item value="solid">Plein</SegmentedControl.Item>
             <SegmentedControl.Item value="stripe">Rayé</SegmentedControl.Item>
             <SegmentedControl.Item value="band">Bande</SegmentedControl.Item>
@@ -57,7 +61,37 @@ function App() {
             <SegmentedControl.Item value="star">Etoiles</SegmentedControl.Item>
             <SegmentedControl.Item value="check">Damier</SegmentedControl.Item>
           </SegmentedControl>
-          <JockeyHorseIcon width={96} height={60} jerseyColor="#0abf53" jerseySecondaryColor="#ffd400" capColor="#ffd400" />
+
+          <Flex align="center" gap="2">
+            <Text size="2">Couleur</Text>
+            <input aria-label="Couleur maillot" type="color" value={jerseyColor} onChange={(e) => setJerseyColor(e.target.value)} />
+          </Flex>
+          <Flex align="center" gap="2">
+            <Text size="2">Secondaire</Text>
+            <input aria-label="Couleur secondaire" type="color" value={jerseySecondaryColor} onChange={(e) => setJerseySecondaryColor(e.target.value)} />
+          </Flex>
+          <Flex align="center" gap="2">
+            <Text size="2">Casquette</Text>
+            <input aria-label="Couleur casquette" type="color" value={capColor} onChange={(e) => setCapColor(e.target.value)} />
+          </Flex>
+
+          <Tooltip content="Copier la config casaque">
+            <Button
+              variant="soft"
+              onClick={() => navigator.clipboard.writeText(JSON.stringify({ pattern, jerseyColor, jerseySecondaryColor, capColor }))}
+            >
+              Copier config
+            </Button>
+          </Tooltip>
+
+          <JockeyHorseIcon
+            width={96}
+            height={60}
+            jerseyColor={jerseyColor}
+            jerseySecondaryColor={jerseySecondaryColor}
+            capColor={capColor}
+            pattern={pattern}
+          />
         </Flex>
         {loading && <Text>Chargement...</Text>}
         {error && <Text color="red">{error}</Text>}
