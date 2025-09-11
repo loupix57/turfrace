@@ -1,0 +1,21 @@
+version: '3.8'
+services:
+  turfrace_api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    image: ${IMAGE}
+    container_name: turfrace_api
+    restart: unless-stopped
+    environment:
+      - DATABASE_URL=${DATABASE_URL}
+    ports:
+      - "8000:8000"
+    volumes:
+      - ${DATA_PATH}:/app/data
+    command: uvicorn src.api.main:app --host 0.0.0.0 --port 8000
+
+# Exemple de .env à créer à côté du compose:
+# IMAGE=ghcr.io/<ton-user>/TurfRace:armv7-latest
+# DATABASE_URL=sqlite:///data/turfrace.db
+# DATA_PATH=./data

@@ -1,0 +1,32 @@
+FROM arm32v7/python:3.9-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+ENV PYTHONOPTIMIZE=1
+ENV PIP_NO_CACHE_DIR=1
+ENV PIP_DISABLE_PIP_VERSION_CHECK=1
+WORKDIR /app
+
+# Pas de toolchain (RPi2: éviter les builds natifs)
+# just enough for runtime
+RUN apt-get update
+RUN apt-get install -y --no-install-recommends curl ca-certificates
+RUN apt-get clean
+RUN rm -rf /var/lib/apt/lists/*
+
+COPY requirements.api.txt /app/requirements.api.txt
+RUN pip install --upgrade pip
+RUN pip install --no-cache-dir --prefer-binary -r requirements.api.txt
+
+COPY . /app
+
+ENV DATABASE_URL=sqlite:///data/turfrace.db
+RUN mkdir -p /app/data
+RUN python -c "from src.db.init_db import init_db; init_db()"
+
+EXPOSE 8000
+
+# Démarrage Uvicorn optimisé RPi2 (1 worker, pas de reload)
+ENV UVICORN_HOST=0.0.0.0
+ENV UVICORN_PORT=8000
+CMD ["uvicorn", "src.api.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1", "--timeout-keep-alive", "10"]

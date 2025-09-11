@@ -1,0 +1,15 @@
+version: '3.8'
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: turfrace_api
+    restart: unless-stopped
+    environment:
+      - DATABASE_URL=sqlite:///data/turfrace.db
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+    command: uvicorn src.api.main:app --host 0.0.0.0 --port 8000
