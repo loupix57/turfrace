@@ -10,7 +10,7 @@ export type JockeyHorseIconProps = {
   jerseySecondaryColor?: string
   capColor?: string
   strokeColor?: string
-  pattern?: 'solid' | 'stripe' | 'band' | 'sash'
+  pattern?: 'solid' | 'stripe' | 'band' | 'sash' | 'polka' | 'star' | 'check'
   className?: string
   title?: string
 }
@@ -64,6 +64,25 @@ export function JockeyHorseIcon({
           <pattern id={patternId} width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
             <rect width="24" height="24" fill={jerseyColor} />
             <rect x="0" y="10" width="24" height="4" fill={jerseySecondaryColor} />
+          </pattern>
+        )}
+        {pattern === 'polka' && (
+          <pattern id={patternId} width="12" height="12" patternUnits="userSpaceOnUse">
+            <rect width="12" height="12" fill={jerseyColor} />
+            <circle cx="6" cy="6" r="2.5" fill={jerseySecondaryColor} />
+          </pattern>
+        )}
+        {pattern === 'star' && (
+          <pattern id={patternId} width="16" height="16" patternUnits="userSpaceOnUse">
+            <rect width="16" height="16" fill={jerseyColor} />
+            <path d="M8 2l1.5 3.8 4 .3-3.1 2.6.9 3.9L8 10.8 4.7 12.6l.9-3.9L2.5 6.1l4-.3L8 2z" fill={jerseySecondaryColor} />
+          </pattern>
+        )}
+        {pattern === 'check' && (
+          <pattern id={patternId} width="12" height="12" patternUnits="userSpaceOnUse">
+            <rect width="12" height="12" fill={jerseyColor} />
+            <rect width="6" height="6" fill={jerseySecondaryColor} />
+            <rect x="6" y="6" width="6" height="6" fill={jerseySecondaryColor} />
           </pattern>
         )}
       </defs>

@@ -49,6 +49,9 @@ function App() {
             <SegmentedControl.Item value="stripe">Rayé</SegmentedControl.Item>
             <SegmentedControl.Item value="band">Bande</SegmentedControl.Item>
             <SegmentedControl.Item value="sash">Echarpe</SegmentedControl.Item>
+            <SegmentedControl.Item value="polka">Pois</SegmentedControl.Item>
+            <SegmentedControl.Item value="star">Etoiles</SegmentedControl.Item>
+            <SegmentedControl.Item value="check">Damier</SegmentedControl.Item>
           </SegmentedControl>
           <JockeyHorseIcon width={96} height={60} jerseyColor="#0abf53" jerseySecondaryColor="#ffd400" capColor="#ffd400" />
         </Flex>
