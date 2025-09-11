@@ -1,5 +1,9 @@
 import { useEffect, useState } from 'react'
 import './App.css'
+import './theme.css'
+import { Box, Button, Card, Flex, Heading, IconButton, Inset, ScrollArea, Separator, Text } from '@radix-ui/themes'
+import { ReloadIcon } from '@radix-ui/react-icons'
+import horseSvg from './assets/horse.svg'
 import { fetchRaces, type Race } from './api'
 
 function App() {
@@ -7,28 +11,62 @@ function App() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
-  useEffect(() => {
+  const loadRaces = () => {
+    setLoading(true)
+    setError(null)
     fetchRaces()
       .then((data) => setRaces(data))
       .catch((e) => setError(e.message))
       .finally(() => setLoading(false))
+  }
+
+  useEffect(() => {
+    loadRaces()
   }, [])
 
   return (
-    <div className="container">
-      <h1>TurfRace</h1>
-      {loading && <p>Chargement...</p>}
-      {error && <p style={{ color: 'red' }}>{error}</p>}
-      {!loading && !error && (
-        <ul>
-          {races.map((race) => (
-            <li key={race.id}>
-              <strong>{race.name}</strong> - {new Date(race.date).toLocaleString()}
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
+    <Box className="container">
+      <header className="header">
+        <div className="brand">
+          <img src={horseSvg} alt="Horse" width={28} height={28} />
+          <span className="brand-title">TurfRace</span>
+          <span className="tag">PMU style</span>
+        </div>
+        <Flex gap="3" align="center">
+          <IconButton variant="soft" color="grass" onClick={loadRaces} aria-label="Rafraichir">
+            <ReloadIcon />
+          </IconButton>
+          <Button className="pmu">Nouvelle course</Button>
+        </Flex>
+      </header>
+      <Separator size="4" />
+      <Box py="3">
+        {loading && <Text>Chargement...</Text>}
+        {error && <Text color="red">{error}</Text>}
+        {!loading && !error && (
+          <ScrollArea type="hover" style={{ height: 420 }}>
+            <Flex direction="column" gap="3">
+              {races.map((race) => (
+                <Card key={race.id}>
+                  <Flex gap="3" align="center" justify="between">
+                    <Flex gap="3" align="center">
+                      <Inset side="left" pr="3">
+                        <img src={horseSvg} width={32} height={32} alt="icon" />
+                      </Inset>
+                      <div>
+                        <Heading size="3">{race.name}</Heading>
+                        <Text size="2" color="gray">{new Date(race.date).toLocaleString()}</Text>
+                      </div>
+                    </Flex>
+                    <Button variant="soft" color="grass">Détails</Button>
+                  </Flex>
+                </Card>
+              ))}
+            </Flex>
+          </ScrollArea>
+        )}
+      </Box>
+    </Box>
   )
 }
 

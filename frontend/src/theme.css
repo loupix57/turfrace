@@ -1,0 +1,44 @@
+:root {
+  --pmu-accent: #0abf53; /* vert PMU approx */
+  --pmu-accent-contrast: #ffffff;
+  --pmu-yellow: #ffd400;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-title {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.tag {
+  background: var(--pmu-yellow);
+  color: #000;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+button.pmu {
+  background: var(--pmu-accent);
+  color: var(--pmu-accent-contrast);
+}
+
